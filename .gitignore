@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+.env.*
+.aws/
+credentials
+*.pem
+*.key
+*.log
+*.tmp
+artifacts/
+model.pkl
