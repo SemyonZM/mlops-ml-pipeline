@@ -1,16 +1,32 @@
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-.pytest_cache/
+
+# Environment variables and secrets
 .env
 .env.*
+!.env.example
+
+# Python environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Credentials
 .aws/
 credentials
 *.pem
 *.key
+
+# Temporary files
 *.log
 *.tmp
+
+# Data and model artifacts
+data/
 artifacts/
 model.pkl

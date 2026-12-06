@@ -1,17 +1,19 @@
-# ДЗ1. Регрессия на Abalone
+# ДЗ1. Прогноз цены аренды
 
-Модель предсказывает число колец на раковине морского ушка по полу, размерам и весу. Целевая колонка- `rings`. Данные берутся из открытой копии Abalone в Amazon S3. 
+Модель предсказывает price по району, типу жилья, координатам и количеству комнат и мест. У одного объявления бывает несколько строк, поэтому train и test разделены по listing_id.
 
-## Файлы
-
-- `01_training.ipynb` — чтение из S3, подготовка признаков, обучение RF и метрики.
-- `02_pipeline.ipynb` — предобработка и модель в одном Pipeline, сохранение, загрузка и проверка предсказаний.
-- `data.py`, `train.py` — загрузка данных и обучение из консоли.
-- `api.py` — FastAPI с ручкой `POST /predict`.
-- `Dockerfile.train`, `Dockerfile.api`, `compose.yaml` — запуск обучения и API.
+На 4 075 тестовых строках MAE составила 104,265, RMSE — 364,570. Обе метрики считаются в единицах price.
 
 ## Данные из S3
 
-По умолчанию используется `s3://sagemaker-example-files-prod-us-east-1/datasets/tabular/uci_abalone/abalone.csv`. 
+CSV читается напрямую из Yandex Object Storage с помощью `boto3`
 
+
+## Файлы
+
+- `01_training.ipynb` — загрузка CSV, обучение и метрики.
+- `02_pipeline.ipynb` — сборка Pipeline, сохранение и загрузка модели.
+- `data.py` и `train.py` — чтение из S3 и обучение из консоли.
+- `api.py` — FastAPI с ручкой `POST /predict`.
+- `Dockerfile.train`, `Dockerfile.api` и `compose.yaml` — запуск в контейнерах.
 
